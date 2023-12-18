@@ -38,4 +38,4 @@ You can override parentHierarchyChanged in your child component to be notified w
     }
 ```
 
-Of course, you can change the renderer at any time after the peer is created.
+Of course, you can change the renderer at any time after the peer is created. Please refer to the "Select Renderer" example PIP in this repository.
