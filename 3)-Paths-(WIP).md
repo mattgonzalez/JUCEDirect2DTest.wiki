@@ -1,1 +1,4 @@
 # Paths
+
+## Geometry caching
+
