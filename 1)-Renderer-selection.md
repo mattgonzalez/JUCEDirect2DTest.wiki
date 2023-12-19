@@ -1,4 +1,4 @@
-Direct2D mode is enabled by default for all windows and images. The software renderer is still available. 
+Direct2D mode is enabled by default for all windows and Image objects. The software renderer is still available. 
 
 You can set the renderer for a specific window by calling [ComponentPeer::setCurrentRenderingEngine](https://docs.juce.com/master/classComponentPeer.html#a44614a1572c6c8860821f3ab5db12ea5). Component peers are usually created when a component is added to the desktop, so it's generally safe to access the component peer in the constructor for your DocumentWindow-derived class.
 
