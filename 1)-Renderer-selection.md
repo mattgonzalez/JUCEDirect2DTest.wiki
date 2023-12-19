@@ -24,7 +24,7 @@ You can set the renderer for a specific window by calling [ComponentPeer::setCur
             //
             setDirect2DEnabled(this, false);
 ```            
-Alternatively, you can override parentHierarchyChanged to be notified when the peer is created or deleted and set the renderer for the new peer:
+Alternatively, you can override parentHierarchyChanged to be notified when the peer is created or deleted; from that callback, check if the peer exists and set the renderer:
 
 ```
     void ChildComponent::parentHierarchyChanged() override
