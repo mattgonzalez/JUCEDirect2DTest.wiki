@@ -49,7 +49,18 @@ For now, you can create DPI-scaled Images by using the alternate constructor for
 NativeImageType nativeImageType{ (float) getPeer()->getPlatformScaleFactor() };
 auto image = juce::Image{ nativeImageType.create(juce::Image::ARGB, imagePaintArea.getWidth(), imagePaintArea.getHeight(), true) };
 ```
+The renderer will create a DPI-scaled bitmap in the GPU; any painting to the Image will be automatically scaled and rendered at the higher DPI. The dimensions of the Image will be in logical pixels (also known as points, or device-independent pixels); the GPU bitmap will be stored as physical pixels and will be larger than the size specified in the Image.
+
+If you access the bitmap data using Image::BitmapData, that bitmap data will be physical pixels. For example, if you create a 100x100 image and set the DPI scale to 125%, the BitmapData will be 125x125.
 
 Please note that image DPI scaling is still under review by the JUCE team and that this may change in the future.
 
-## Handle adapter removal
+## Graphics adapter unexpected removal
+
+The GPU may become temporarily unavailable under certain circumstances, such as changing the DPI scaling or updating your graphics driver. Should the GPU unexpectedly vanish, the Image data stored in the GPU will no longer be available and will need to be recreated.
+
+You can detect that your Image data has been deleted by attaching a listener to the ImagePixelData for your Image and implementing imageDataBeingDeleted(). Be aware that the GPU may not yet be available during this callback, so you will need to defer recreating your image using an AsyncUpdater or other callback.
+
+You can also call Image::isNull() or Image::isValid(); if the Image is not valid it will need to be recreated.
+
+Please note that handling adapter removal is still under review by the JUCE team and that this may change in the future.
