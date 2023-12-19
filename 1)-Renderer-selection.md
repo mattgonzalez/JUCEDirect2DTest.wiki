@@ -1,6 +1,6 @@
 Direct2D mode is enabled by default for all windows and images. The software renderer is still available. 
 
-You can set the renderer for a specific window by calling [ComponentPeer::setCurrentRenderingEngine](https://docs.juce.com/master/classComponentPeer.html#a44614a1572c6c8860821f3ab5db12ea5). Component peers are usually created when a component is added to the desktop, so it's generally safe to access the component peer in the constructor for your ResizableWindow or DocumentWindow-derived class.
+You can set the renderer for a specific window by calling [ComponentPeer::setCurrentRenderingEngine](https://docs.juce.com/master/classComponentPeer.html#a44614a1572c6c8860821f3ab5db12ea5). Component peers are usually created when a component is added to the desktop, so it's generally safe to access the component peer in the constructor for your DocumentWindow-derived class.
 
 ``` 
     void setDirect2DEnabled(juce::Component* component, bool direct2DEnabled)
@@ -17,16 +17,14 @@ You can set the renderer for a specific window by calling [ComponentPeer::setCur
         MainWindow (...)
             : DocumentWindow (...)
         {
-            //
-            // Usual window setup code
-            //
+            ...Usual window setup code...
 
             //
-            // Set this window to software mode
+            // Set this window to software rendering mode
             //
             setDirect2DEnabled(this, false);
 ```            
-You can override parentHierarchyChanged in your child component to be notified when the peer is created and it's safe to change the renderer:
+Alternatively, you can override parentHierarchyChanged to be notified when the peer is created or deleted and set the renderer for the new peer:
 
 ```
     void ChildComponent::parentHierarchyChanged() override
