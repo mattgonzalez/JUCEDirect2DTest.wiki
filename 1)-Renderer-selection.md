@@ -36,6 +36,6 @@ Alternatively, you can override parentHierarchyChanged to be notified when the p
     }
 ```
 
-Of course, you can change the renderer at any time after the peer is created. Please refer to the "Select Renderer" example PIP in this repository.
+You can also change the renderer at any time after the peer is created. Please refer to the "Select Renderer" example PIP in this repository.
 
-Note that Direct2D mode may still be enabled for other windows, such as dropdown menus or drop shadows.
+Note that even if you disable Direct2D mode for a window, Direct2D rendering will still be enabled for other windows, such as dropdown menus or drop shadows.
