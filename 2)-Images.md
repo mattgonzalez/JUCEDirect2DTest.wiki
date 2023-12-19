@@ -27,16 +27,10 @@ class ImageDrawTest : public juce::Component
     }
 };
 
-Painting a Direct2D Image w
-
-Should you need a 
-
-The JUCE Direct2D renderer 
-In Direct2D mode, the bitmap data for JUCE Image objects is stored in the GPU. 
-Images are stored in the GPU as Direct2D bitmaps by default. 
-Images are stored in the GPU as Direct2D bitmaps 
-The JUCE Direct2D renderer 
+Note that the Image will not actually be painted until the Graphics object goes out of scope; this is specific to how Direct2D works. 
 
 ## GPU image caching
+
+
 
 ## Handle adapter removal
