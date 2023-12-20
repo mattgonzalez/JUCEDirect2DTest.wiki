@@ -63,4 +63,7 @@ You can detect that your Image data has been deleted by attaching a listener to 
 
 You can also call Image::isNull() or Image::isValid(); if the Image is not valid it will need to be recreated.
 
+You can test handling adapter removal by changing the DPI setting for your display, or by using Microsoft's "dxcap" tool:
+https://learn.microsoft.com/en-us/windows/uwp/gaming/handling-device-lost-scenarios
+
 Please note that handling adapter removal is still under review by the JUCE team and that this may change in the future.
